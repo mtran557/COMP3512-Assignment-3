@@ -3,7 +3,7 @@ This assignment repository creates a web API through Node
 
 
 
- Header 1 | Header 2 
+ API | Description 
 | --- | --- |
 | /api/paintings | Returns JSON for all pairings|
 | /api/painting/id | Returns JSON for the single painting whose id matches the provided id|
