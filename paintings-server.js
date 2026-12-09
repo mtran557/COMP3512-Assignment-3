@@ -53,8 +53,16 @@ app.get('/api/painting/gallery/:id', (req, resp) => {
         painting.filter(painting =>
             painting.gallery.galleryID == galleryIDFind
         );
+    
+    if(matches.length > 0) {
+        resp.json(matches);
 
-    resp.json(matches);
+    }
+    else {
+        resp.json({
+            message: "No matching paintings found"
+        })
+    }
 });
 
 // This should return the lists of paintings based on the artist id 
@@ -66,8 +74,15 @@ app.get('/api/painting/artist/:id', (req, resp) => {
             painting.artist.artistID == artistIDFind
         );
     
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
 
+    }
+        else {
+        resp.json({
+            message: "No matching paintings found"
+        })
+    }
 });
 
 //This should return paintings that are within the specific year ranges
@@ -81,7 +96,15 @@ app.get('/api/painting/year/:min/:max', (req, resp) => {
             painting.yearOfWork <= findMax
         );
     
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
+
+    }
+    else {
+        resp.json({
+            message: "No matching paintings found"
+        })
+    }
 
 });
 
@@ -94,7 +117,15 @@ app.get('/api/painting/title/:text', (req, resp) => {
             painting.title.toLowerCase().includes(findTitleText)
         );
     
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
+
+    }
+    else {
+        resp.json({
+            message: "No matching paintings found"
+        })
+    }
 
 });
 
@@ -105,15 +136,23 @@ app.get('/api/artists', (req, resp) => {
 });
 
 //This should return the list of artists based on the country
-app.get('/api/artists/country/:value', (req, resp) => {
-    const findCountry = req.params.value.toLowerCase();
+app.get('/api/artists/:country/', (req, resp) => {
+    const findCountry = req.params.country.toLowerCase();
 
     const matches = 
         artists.filter(artist => 
             artist.Nationality.toLowerCase() == findCountry
         );
     
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
+
+    }
+    else {
+        resp.json({
+            message: "No matching artists found"
+        })
+    }
 
 });
 
@@ -132,7 +171,15 @@ app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
 
         );
     
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
+
+    }
+    else {
+        resp.json({
+            message: "No matching artists found"
+        })
+    }
 
 });
 
@@ -143,15 +190,23 @@ app.get('/api/galleries', (req, resp) => {
 });
 
 //This should return the list of galleries based on the gallery's country
-app.get('/api/galleries/country/:value', (req, resp) => {
-    const findCountry = req.params.value.toLowerCase();
+app.get('/api/galleries/:country/', (req, resp) => {
+    const findCountry = req.params.country.toLowerCase();
 
     const matches = 
         galleries.filter(gallery => 
             gallery.GalleryCountry.toLowerCase() == findCountry
         );
     
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
+
+    }
+    else {
+        resp.json({
+            message: "No matching galleries found"
+        })
+    }
 
 });
 
