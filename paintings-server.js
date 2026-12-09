@@ -136,6 +136,25 @@ app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
 
 });
 
+//This should return the list of artists
+app.get('/api/galleries', (req, resp) => {
+    resp.json(galleries);
+
+});
+
+//This should return the list of galleries based on the gallery's country
+app.get('/api/galleries/country/:value', (req, resp) => {
+    const findCountry = req.params.value.toLowerCase();
+
+    const matches = 
+        galleries.filter(gallery => 
+            gallery.GalleryCountry.toLowerCase() == findCountry
+        );
+    
+    resp.json(matches);
+
+});
+
 let port = 8080;
 
 app.listen(port, () => {
