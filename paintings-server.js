@@ -40,7 +40,7 @@ app.get('/api/painting/:id', (req, resp) => {
 
     const matches = 
         painting.filter(painting => 
-                painting.paintingID == idFind
+            painting.paintingID == idFind
         );
 
     resp.json(matches);
@@ -51,10 +51,38 @@ app.get('/api/painting/gallery/:id', (req, resp) => {
 
     const matches = 
         painting.filter(painting =>
-                painting.gallery.galleryID == galleryIDFind
+            painting.gallery.galleryID == galleryIDFind
         );
 
     resp.json(matches);
+});
+
+// This should return the lists of paintings based on the artist id 
+app.get('/api/painting/artist/:id', (req, resp) => {
+    const artistIDFind = req.params.id;
+
+    const matches = 
+        painting.filter(painting => 
+            painting.artist.artistID == artistIDFind
+        );
+    
+    resp.json(matches);
+
+});
+
+//This should return paintings that are within the specific year ranges
+app.get('/api/painting/year/:min/:max', (req, resp) => {
+    const findMin = req.params.min;
+    const findMax = req.params.max;
+
+    const matches = 
+        painting.filter(painting => 
+            painting.yearOfWork >= findMin &&
+            painting.yearOfWork <= findMax
+        );
+    
+    resp.json(matches);
+
 });
 
 let port = 8080;
