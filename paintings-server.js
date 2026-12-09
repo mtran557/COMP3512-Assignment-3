@@ -85,6 +85,57 @@ app.get('/api/painting/year/:min/:max', (req, resp) => {
 
 });
 
+//This should return the list of paintings based on the text on the title 
+app.get('/api/painting/title/:text', (req, resp) => {
+    const findTitleText = req.params.text;
+
+    const matches = 
+        painting.filter(painting => 
+            painting.title.toLowerCase().includes(findTitleText)
+        );
+    
+    resp.json(matches);
+
+});
+
+//This should return the list of artists
+app.get('/api/artists', (req, resp) => {
+    resp.json(artists);
+
+});
+
+//This should return the list of artists based on the country
+app.get('/api/artists/country/:value', (req, resp) => {
+    const findCountry = req.params.value.toLowerCase();
+
+    const matches = 
+        artists.filter(artist => 
+            artist.Nationality.toLowerCase() == findCountry
+        );
+    
+    resp.json(matches);
+
+});
+
+//This should return artists that are within the specific birth year ranges and country
+app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
+    const findMin = req.params.min;
+    const findMax = req.params.max;
+    const findCountry = req.params.country.toLowerCase();
+
+    const matches = 
+        artists.filter(artist => 
+            artist.Nationality.toLowerCase() == findCountry &&
+            parseInt(artist.YearOfBirth) >= findMin &&
+            parseInt(artist.YearOfBirth) <= findMax &&
+            artist.Nationality.toLowerCase() == findCountry
+
+        );
+    
+    resp.json(matches);
+
+});
+
 let port = 8080;
 
 app.listen(port, () => {
