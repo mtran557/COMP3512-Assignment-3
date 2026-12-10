@@ -3,7 +3,7 @@ const path = require('path');
 const express = require('express');
 
 //Paintings Data
-const paintingFile = 'paintings-nested.json';
+const paintingFile = 'paintings-nested.json'; //Setting the paintingFile variable to the paintings json file
 const paintingPath = path.join(__dirname, 'data', paintingFile);
 
 const paintingData = fs.readFileSync(paintingPath, 'utf8');
@@ -11,7 +11,7 @@ const paintingData = fs.readFileSync(paintingPath, 'utf8');
 const painting = JSON.parse(paintingData);
 
 //Artists Data
-const artistsFile = 'artists.json';
+const artistsFile = 'artists.json'; //Setting the artistsFile variable to the artists json file
 const artistsPath = path.join(__dirname, 'data', artistsFile);
 
 const artistsData = fs.readFileSync(artistsPath, 'utf8');
@@ -19,7 +19,7 @@ const artistsData = fs.readFileSync(artistsPath, 'utf8');
 const artists = JSON.parse(artistsData);
 
 //Galleries Data
-const galleriesFile = 'galleries.json';
+const galleriesFile = 'galleries.json'; //Setting the galleriesFile variable to the galleries json file
 const galleriesPath = path.join(__dirname, 'data', galleriesFile);
 
 const galleriesData = fs.readFileSync(galleriesPath, 'utf8');
@@ -36,14 +36,22 @@ app.get('/api/paintings', (req, resp) => {
 
 //This should return any paintings that match a specific painting id number
 app.get('/api/painting/:id', (req, resp) => {
-    const idFind = req.params.id;
+    const idFind = req.params.id; 
 
     const matches = 
         painting.filter(painting => 
-            painting.paintingID == idFind
+            painting.paintingID == idFind //Filtering the painting by looking at the paintingID field within the painting file
         );
 
-    resp.json(matches);
+    if(matches.length > 0) {
+        resp.json(matches);
+
+    }
+    else {
+        resp.json({
+            message: "No matching paintings found" //message that plays when no matches are found
+        })
+    }
 });
 
 app.get('/api/painting/gallery/:id', (req, resp) => {
@@ -51,7 +59,7 @@ app.get('/api/painting/gallery/:id', (req, resp) => {
 
     const matches = 
         painting.filter(painting =>
-            painting.gallery.galleryID == galleryIDFind
+            painting.gallery.galleryID == galleryIDFind //Similar to paintingID but filter by galleryID
         );
     
     if(matches.length > 0) {
@@ -60,7 +68,7 @@ app.get('/api/painting/gallery/:id', (req, resp) => {
     }
     else {
         resp.json({
-            message: "No matching paintings found"
+            message: "No matching paintings found" //message that plays when no matches are found
         })
     }
 });
@@ -71,7 +79,7 @@ app.get('/api/painting/artist/:id', (req, resp) => {
 
     const matches = 
         painting.filter(painting => 
-            painting.artist.artistID == artistIDFind
+            painting.artist.artistID == artistIDFind //Similar to paintingID and galleryID but by artistID
         );
     
     if(matches.length > 0) {
@@ -92,7 +100,7 @@ app.get('/api/painting/year/:min/:max', (req, resp) => {
 
     const matches = 
         painting.filter(painting => 
-            painting.yearOfWork >= findMin &&
+            painting.yearOfWork >= findMin && //Filter out paintings by finding paintings that are within min and max ranges
             painting.yearOfWork <= findMax
         );
     
@@ -114,7 +122,7 @@ app.get('/api/painting/title/:text', (req, resp) => {
 
     const matches = 
         painting.filter(painting => 
-            painting.title.toLowerCase().includes(findTitleText)
+            painting.title.toLowerCase().includes(findTitleText) //Filter paintings by text and ensuring it's case insensitive
         );
     
     if(matches.length > 0) {
@@ -129,7 +137,7 @@ app.get('/api/painting/title/:text', (req, resp) => {
 
 });
 
-//This should return the list of artists
+//This should return the list of all artists in artists json file
 app.get('/api/artists', (req, resp) => {
     resp.json(artists);
 
@@ -141,7 +149,7 @@ app.get('/api/artists/:country/', (req, resp) => {
 
     const matches = 
         artists.filter(artist => 
-            artist.Nationality.toLowerCase() == findCountry
+            artist.Nationality.toLowerCase() == findCountry //Filter out by searching for the artists nationality and setting it as the country parameter
         );
     
     if(matches.length > 0) {
@@ -164,9 +172,9 @@ app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
 
     const matches = 
         artists.filter(artist => 
-            artist.Nationality.toLowerCase() == findCountry &&
-            parseInt(artist.YearOfBirth) >= findMin &&
-            parseInt(artist.YearOfBirth) <= findMax &&
+            artist.Nationality.toLowerCase() == findCountry && //Filters artist based on the nationality
+            parseInt(artist.YearOfBirth) >= findMin && //And within a range of birth years from the YearOfBirth parameter while
+            parseInt(artist.YearOfBirth) <= findMax && //Value within YearOfBirth is string value so to set range, convert to int type
             artist.Nationality.toLowerCase() == findCountry
 
         );
@@ -183,7 +191,7 @@ app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
 
 });
 
-//This should return the list of artists
+//This should return the list of all of the galleries in the galleries json file
 app.get('/api/galleries', (req, resp) => {
     resp.json(galleries);
 
@@ -195,7 +203,7 @@ app.get('/api/galleries/:country/', (req, resp) => {
 
     const matches = 
         galleries.filter(gallery => 
-            gallery.GalleryCountry.toLowerCase() == findCountry
+            gallery.GalleryCountry.toLowerCase() == findCountry //Filtering out the list of galleries from the GalleryCountry and ensuring case insensitivity
         );
     
     if(matches.length > 0) {
